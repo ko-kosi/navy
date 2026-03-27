@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Healthy Hills Consulting Inc.</title>
+    <meta name="description" content="Healthcare advisory and operational consulting services for government, Indigenous, rural, and pharmacy settings.">
+    <link rel="icon" type="image/png" href="image.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header>
+        <div class="header-inner">
+            <a class="brand" href="index.html#top" aria-label="Healthy Hills Consulting Inc. (Homepage)">
+                <img class="brand-icon" src="image.png" alt="" aria-hidden="true">
+                <span class="brand-name" data-brand-name>HEALTHY HILLS CONSULTING INC.</span>
+            </a>
+            <div class="header-actions">
+                <nav aria-label="Primary navigation">
+                    <a href="index.html">Home</a>
+                    <a href="services.html">Services</a>
+                    <a href="index.html#clients">Who We Work With</a>
+                    <a href="index.html#contact">Contact</a>
+                </nav>
+                <button class="menu-toggle" type="button" data-menu-toggle aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu">
+                    <span class="menu-icon" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <div class="mobile-menu" id="mobileMenu" hidden aria-hidden="true">
+        <div class="mobile-menu-backdrop" data-menu-close></div>
+        <div class="mobile-menu-panel" role="dialog" aria-modal="true" aria-label="Menu">
+            <div class="mobile-menu-inner">
+                <a class="mobile-menu-item" href="index.html#about">About</a>
+                <a class="mobile-menu-item" href="services.html">Services</a>
+                <a class="mobile-menu-item" href="index.html#clients">Who We Serve</a>
+                <a class="mobile-menu-item" href="index.html#contact">Contact</a>
+            </div>
+        </div>
+    </div>
+
+    <main id="main">
+        <section class="hero">
+            <div class="wrapper hero-grid">
+                <div>
+                    <div class="eyebrow">Services</div>
+                    <h1>Targeted consulting support across healthcare systems, community settings, and pharmacy practice.</h1>
+                    <p>
+                        Our services are designed for organizations seeking practical advisory support that is thoughtful,
+                        credible, and shaped by implementation realities.
+                    </p>
+                    <!-- <div class="trust-row" aria-label="Service attributes">
+                        <span class="pill">Program design</span>
+                        <span class="pill">Operational improvement</span>
+                        <span class="pill">Clinical content review</span>
+                    </div> -->
+                </div>
+
+                <div class="hero-panel" aria-label="How we help">
+                    <h3>How we help</h3>
+                    <p>
+                        We support planning, program design, operational improvement, and practice leadership where context matters.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="wrapper">
+                <div class="card-grid">
+                    <div class="card">
+                        <h3>Government and public sector advisory</h3>
+                        <p>
+                            Advisory support for healthcare planning, implementation, service design, and strategy informed
+                            by direct operational experience.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <h3>Indigenous and rural health consulting</h3>
+                        <p>
+                            Consulting support for organizations serving Indigenous, rural, and remote communities,
+                            with attention to access, continuity, and grounded delivery models.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <h3>Pharmacy leadership and operations</h3>
+                        <p>
+                            Support for pharmacy operators and healthcare organizations seeking stronger workflows,
+                            service development, and sustainable practice operations.
+                        </p>
+                    </div>
+                    <div class="card">
+                        <h3>Program and content advisory</h3>
+                        <p>
+                            Professional input for healthcare content, clinical initiatives, and education-focused projects
+                            requiring informed review and strategic guidance.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-inner">
+                © 2026 Healthy Hills Consulting Inc.
+            </div>
+        </footer>
+    </main>
+    <script>
+        (function () {
+            function fitBrandName() {
+                if (window.innerWidth > 900) return;
+                var el = document.querySelector('[data-brand-name]');
+                if (!el) return;
+                el.style.fontSize = '';
+
+                var maxTries = 18;
+                var minPx = 11;
+                var current = parseFloat(window.getComputedStyle(el).fontSize) || 16;
+
+                for (var i = 0; i < maxTries; i++) {
+                    if (el.scrollWidth <= el.clientWidth || current <= minPx) break;
+                    current = Math.max(minPx, current - 1);
+                    el.style.fontSize = current + 'px';
+                }
+            }
+
+            window.addEventListener('load', fitBrandName);
+            window.addEventListener('resize', fitBrandName);
+            fitBrandName();
+        })();
+
+        (function () {
+            var toggle = document.querySelector('[data-menu-toggle]');
+            var menu = document.getElementById('mobileMenu');
+            if (!toggle || !menu) return;
+            var closeTimer = null;
+
+            function setExpanded(isOpen) {
+                toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+                menu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+            }
+
+            function openMenu() {
+                if (closeTimer) window.clearTimeout(closeTimer);
+                menu.hidden = false;
+                setExpanded(true);
+                window.requestAnimationFrame(function () {
+                    document.body.classList.add('menu-open');
+                });
+            }
+
+            function closeMenu() {
+                if (closeTimer) window.clearTimeout(closeTimer);
+                document.body.classList.remove('menu-open');
+                setExpanded(false);
+                closeTimer = window.setTimeout(function () {
+                    menu.hidden = true;
+                }, 220);
+            }
+
+            toggle.addEventListener('click', function () {
+                if (document.body.classList.contains('menu-open')) closeMenu();
+                else openMenu();
+            });
+
+            menu.addEventListener('click', function (e) {
+                if (e.target && e.target.matches && e.target.matches('[data-menu-close]')) closeMenu();
+            });
+
+            Array.prototype.forEach.call(menu.querySelectorAll('a'), function (link) {
+                link.addEventListener('click', function () {
+                    closeMenu();
+                });
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') closeMenu();
+            });
+
+            window.addEventListener('resize', function () {
+                if (window.innerWidth > 900) closeMenu();
+            });
+
+            closeMenu();
+        })();
+    </script>
+</body>
+</html>
